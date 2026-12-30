@@ -26,7 +26,7 @@ from pathlib import Path
 from sys import stderr, platform
 from PIL import Image, ImageChops
 from bleak import BleakScanner, BleakClient
-from typing import List, TYPE_CHECKING
+from typing import List, Union, TYPE_CHECKING
 from dymo_bluetooth.printer import Canvas, Result, command_print
 
 if TYPE_CHECKING:
@@ -61,9 +61,13 @@ def is_espressif(input_mac: str):
 
 
 class Printer:
-    def __init__(self, impl: "BLEDevice") -> None:
+    def __init__(self, impl: Union["BLEDevice", str], timeout: float = 10.0) -> None:
         self._impl = impl
-        self._client = BleakClient(self._impl)
+        self._client = BleakClient(self._impl, timeout=timeout)
+
+    @property
+    def address(self) -> str:
+        return self._impl if isinstance(self._impl, str) else self._impl.address
     
     async def connect(self):
         if self._client.is_connected:
