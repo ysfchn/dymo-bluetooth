@@ -47,6 +47,12 @@ There is a CLI provided with the module to print images to the first found print
 python -m dymo_bluetooth --help
 ```
 
+To skip discovery and connect directly to a known printer by its Bluetooth MAC address (or UUID on macOS), pass `--address`:
+
+```
+python -m dymo_bluetooth --address AA:BB:CC:DD:EE:FF my_label.png
+```
+
 Or in a Python program:
 
 ```py
